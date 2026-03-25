@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Comm PWA Store</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>My Digital Shop</h1>
+    <div id="products">
+        <p>Loading products...</p>
+    </div>
+    <button id="buy-btn">Place Mock Order (Works Offline!)</button>
+
+    <script>
+        // Register the Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log("Service Worker Active"));
+        }
+
+        // Handle Background Sync Request
+        document.getElementById('buy-btn').addEventListener('click', () => {
+            if ('serviceWorker' in navigator && 'SyncManager' in window) {
+                navigator.serviceWorker.ready.then(reg => {
+                    return reg.sync.register('order-sync');
+                }).then(() => alert("Order queued! It will send when you're online."));
+            } else {
+                alert("Browser doesn't support background sync.");
+            }
+        });
+    </script>
+</body>
+</html>
